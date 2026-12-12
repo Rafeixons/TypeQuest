@@ -1,0 +1,67 @@
+:root {
+    --color1: #1C0340;
+    --color2: #200559;
+    --color3: #293CA6;
+    --color4: #6A8C20;
+    --color5: #F2F680;
+}
+
+/* # Configurações do corpo */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ## Configuração do container */
+
+.container {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Configuração das imagens de fundo */
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+
+    background-image: url("../Assets/login/backgroundLogin.png"); /*para alterar a img*/
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(16px);
+    transform: scale(1.02);
+
+    z-index: 0;
+}
+
+/* Conteúdo da página */
+.conteudo {
+    display: flex;
+    position: relative;
+    z-index: 1;
+    flex-direction: row;
+    gap: 3vh;
+}
+
+
+/* Configuração do Container */
+
+.painel-login{
+    width: 50vh;
+    height: 50vh;
+    background-color: var(--color2);
+}
+
+.painel-lore{
+    width: 50vh;
+    height: 50vh;
+    background-color: var(--color1);
+}

@@ -1,0 +1,380 @@
+:root {
+    --color1: #1C0340;
+    --color2: #200559;
+    --color3: #293CA6;
+    --color4: #6A8C20;
+    --color5: #F2F680;
+
+    --texto: #211633;
+    --texto-suave: #756b83;
+    --branco: #ffffff;
+}
+
+/* Configuração geral */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* A página ocupa toda a janela */
+.pagina-login {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Imagem de fundo desfocada */
+.fundo {
+    position: fixed;
+    inset: -18px;
+    z-index: -1;
+    background-image: url("src/img/backgroundLogin.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(14px);
+    transform: scale(1.04);
+}
+
+/* Camada escura sobre a imagem para melhorar a leitura */
+.pagina-login::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(115deg, rgba(19, 4, 39, 0.58), rgba(19, 4, 39, 0.25));
+}
+
+/* Metade esquerda: formulário */
+.area-login {
+    width: 42%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+}
+
+/* Card flutuante */
+.card-login {
+    width: 100%;
+    max-width: 420px;
+    padding: 42px 38px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 24px 70px rgba(10, 0, 30, 0.28);
+    backdrop-filter: blur(12px);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 38px;
+    color: var(--color1);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.marca-icone {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--color2);
+    color: var(--color5);
+    font-size: 13px;
+}
+
+.subtitulo {
+    margin: 0 0 9px;
+    color: var(--color3);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.card-login h1 {
+    margin: 0;
+    color: var(--texto);
+    font-size: 29px;
+}
+
+.descricao-login {
+    margin: 10px 0 30px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.card-login > label {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.card-login > input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #ded8e7;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: var(--texto);
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card-login > input:focus {
+    border-color: var(--color3);
+    box-shadow: 0 0 0 3px rgba(41, 60, 166, 0.12);
+}
+
+.card-login > input::placeholder {
+    color: #aaa2b3;
+}
+
+.opcoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 18px 0 25px;
+    font-size: 12px;
+}
+
+.lembrar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--texto-suave);
+}
+
+.lembrar input {
+    accent-color: var(--color2);
+}
+
+.opcoes a,
+.cadastro a {
+    color: var(--color3);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.opcoes a:hover,
+.cadastro a:hover {
+    text-decoration: underline;
+}
+
+.card-login button {
+    width: 100%;
+    min-height: 49px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(110deg, var(--color2), var(--color3));
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.card-login button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.cadastro {
+    margin: 24px 0 0;
+    color: var(--texto-suave);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Metade direita: painel publicitário em altura total */
+.painel-apresentacao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 58%;
+    min-height: 100vh;
+    padding: 70px clamp(45px, 8vw, 130px);
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(28, 3, 64, 0.96), rgba(32, 5, 89, 0.91) 55%, rgba(41, 60, 166, 0.88));
+    color: var(--branco);
+    box-shadow: -18px 0 55px rgba(10, 0, 30, 0.15);
+}
+
+.conteudo-apresentacao {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 650px;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 9px 13px;
+    border: 1px solid rgba(242, 246, 128, 0.4);
+    border-radius: 30px;
+    color: var(--color5);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.conteudo-apresentacao h2 {
+    max-width: 650px;
+    margin: 25px 0 18px;
+    font-size: clamp(35px, 4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+}
+
+.conteudo-apresentacao > p {
+    max-width: 550px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.destaques {
+    display: grid;
+    gap: 23px;
+    margin-top: 48px;
+}
+
+.destaque {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+}
+
+.destaque-icone {
+    flex: 0 0 39px;
+    display: grid;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border: 1px solid rgba(242, 246, 128, 0.45);
+    border-radius: 12px;
+    color: var(--color5);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.destaque h3 {
+    margin: 1px 0 6px;
+    font-size: 15px;
+}
+
+.destaque p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.frase-final {
+    display: inline-block;
+    margin-top: 45px;
+    color: var(--color5);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Elementos decorativos do painel */
+.decoracao {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.decoracao-1 {
+    width: 420px;
+    height: 420px;
+    right: -190px;
+    top: -170px;
+}
+
+.decoracao-2 {
+    width: 300px;
+    height: 300px;
+    right: -115px;
+    bottom: -140px;
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 900px) {
+    .area-login {
+        width: 48%;
+        padding: 28px;
+    }
+
+    .painel-apresentacao {
+        width: 52%;
+        padding: 50px 38px;
+    }
+
+    .card-login {
+        padding: 34px 27px;
+    }
+
+    .conteudo-apresentacao h2 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 680px) {
+    .pagina-login {
+        flex-direction: column;
+        overflow: auto;
+    }
+
+    .area-login {
+        width: 100%;
+        min-height: auto;
+        padding: 38px 20px;
+    }
+
+    .card-login {
+        max-width: 440px;
+    }
+
+    .painel-apresentacao {
+        width: 100%;
+        min-height: auto;
+        padding: 55px 28px;
+    }
+
+    .conteudo-apresentacao h2 {
+        font-size: 36px;
+    }
+
+    .destaques {
+        margin-top: 32px;
+    }
+
+    .frase-final {
+        margin-top: 30px;
+    }
+}

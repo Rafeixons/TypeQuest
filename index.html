@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="login-style.css">
+    <title>TypeQuest | Entrar</title>
+</head>
+
+<body>
+    <main class="pagina-login">
+        <!-- A imagem fica no fundo da página, desfocada pelo CSS -->
+        <div class="fundo" aria-hidden="true"></div>
+
+        <section class="area-login">
+            <form class="card-login">
+                <div class="marca">
+                    <span class="marca-icone">TQ</span>
+                    <span>TypeQuest</span>
+                </div>
+
+                <p class="subtitulo">BEM-VINDO DE VOLTA</p>
+                <h1>Entre na sua conta</h1>
+                <p class="descricao-login">Continue sua jornada de aprendizado.</p>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" autocomplete="email"
+                    required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha"
+                    autocomplete="current-password" required>
+
+                <div class="opcoes">
+                    <label class="lembrar">
+                        <input type="checkbox" name="lembrar">
+                        <span>Manter conectado</span>
+                    </label>
+                    <a href="#">Esqueceu a senha?</a>
+                </div>
+
+                <button onclick="window.location.href='main.html'">
+                    Entrar
+                </button>
+
+                <p class="cadastro">
+                    Ainda não tem uma conta? <a href="#">Cadastre-se</a>
+                </p>
+            </form>
+        </section>
+
+        <section class="painel-apresentacao">
+            <div class="conteudo-apresentacao">
+                <span class="etiqueta">APRENDA NO SEU RITMO</span>
+                <h2>Transforme cada desafio em uma nova conquista.</h2>
+                <p>
+                    Estude, pratique e acompanhe sua evolução em uma experiência
+                    feita para tornar o aprendizado mais leve, interativo e divertido.
+                </p>
+
+                <div class="destaques">
+                    <article class="destaque">
+                        <span class="destaque-icone">01</span>
+                        <div>
+                            <h3>Aprendizado interativo</h3>
+                            <p>Aprenda colocando seus conhecimentos em prática.</p>
+                        </div>
+                    </article>
+
+                    <article class="destaque">
+                        <span class="destaque-icone">02</span>
+                        <div>
+                            <h3>Acompanhe seu progresso</h3>
+                            <p>Visualize sua evolução e descubra o quanto já avançou.</p>
+                        </div>
+                    </article>
+
+                    <article class="destaque">
+                        <span class="destaque-icone">03</span>
+                        <div>
+                            <h3>Desafie seus limites</h3>
+                            <p>Supere etapas e transforme pequenos passos em grandes resultados.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <span class="frase-final">Seu próximo nível começa aqui.</span>
+            </div>
+            <span class="decoracao decoracao-1" aria-hidden="true"></span>
+            <span class="decoracao decoracao-2" aria-hidden="true"></span>
+        </section>
+    </main>
+</body>
+
+</html>

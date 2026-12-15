@@ -1,0 +1,117 @@
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+button:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 0 10px #007bff,
+        0 0 20px #007bff,
+        0 0 30px #007bff;
+}
+
+/* Efeito de pressionar */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Imagem de fundo desfocada */
+.fundo_menu {
+
+    position: fixed;
+    inset: -18px;
+    z-index: -1;
+    background-image: url("src/img/fundo_menu.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(14px);
+    transform: scale(1.04);
+}
+
+
+
+/* Fonte pixelada */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Fonte pixelada do nome do jogo*/
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+
+.titulo-game {
+    font-family: 'Silkscreen', cursive;
+    font-size: 55px;
+    font-weight: 700;
+
+    color: #F2D680;
+
+    text-shadow:
+        3px 3px 0px #200559,
+        0 0 15px #293CA6;
+
+    text-align: center;
+    letter-spacing: 4px;
+}
+
+/* Organização do menu */
+.menu-botoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Botões transparentes */
+.btn-game {
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 18px;
+
+    color: #F2D680;
+
+    cursor: pointer;
+
+    padding: 10px 20px;
+
+    transition: all 0.25s ease;
+
+    text-shadow: 2px 2px 0px #200559;
+}
+
+/* Efeito hover */
+.btn-game:hover {
+    color: #FFFFFF;
+
+    transform: scale(1.08) translateY(-3px);
+
+    text-shadow:
+        0 0 5px #F2D680,
+        0 0 12px #293CA6,
+        0 0 22px #293CA6;
+}
+
+/* Efeito ao clicar */
+.btn-game:active {
+    transform: scale(0.95);
+    color: #6A8C20;
+}
+
+/* Acessibilidade pelo teclado */
+.btn-game:focus-visible {
+    outline: 2px dashed #F2D680;
+    outline-offset: 8px;
+}

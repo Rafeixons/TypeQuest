@@ -6,81 +6,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="menu_style.css">
     <title>TypeQuest</title>
 </head>
 
 <body>
 
     <main>
-        <div class="row">
-            <img src="img/Marcas.png" alt="Marcas" class="d-inline-block align-text-top">
+
+
+        <audio id="musicaFundo" loop>
+            <source src="src/img/musica.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- A imagem fica no fundo da página, desfocada pelo CSS -->
+        <div class="fundo_menu" aria-hidden="true"></div>
+
+
+        <div class="menu-botoes" style="align-items: center;">
+
+            <p class="titulo-game">TypeQuest</p>
+
+            <button class="btn-game" href="telaJogo.php">JOGAR</button>
+
+            <button class="btn-game" href="opcoes.html">OPÇÕES</button>
+
+            <button class="btn-game" href="perfil.html">PERFIL</button>
+
         </div>
 
-        <!-- Cards -->
-        <section class="container text-center mt-5 py-5" id="celulares">
-            <div>
-                <h2 class="fw-bold">Campeões de Venda</h2>
-                <p class="text-secondary">Encontre seu aparelho aqui.</p>
-            </div>
 
-            <div class="row mb-5 g-6 align-items-center justify-content-center">
-                <div class="col col-md">
-                    <!-- Card 01 -->
-                    <div class="card" style="width: 15rem;">
-                        <div class="card-body">
-                            <img src="img/s25.png" alt="Órbita das Letras">
-                            <h4 class="card-title"><strong>Nome do Jogo</strong></h4>
-                            <p class="card-text">
-                                <h10>Prepare-se para uma missão espacial! Digite com precisão, enfrente desafios
-                                    intergalácticos e explore os mistérios do universo.</h10>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col col-md">
-                    <!-- Card 02 -->
-                    <div class="card" style="width: 15rem;">
-                        <div class="card-body">
-                            <img src="img/Iphone 13.png" alt="Enigma Abssal">
-                            <h4 class="card-title"><strong>Nome do Jogo</strong></h4>
-                            <p class="card-text">
-                                <h10>Mergulhe nas profundezas do oceano! Decifre enigmas, descubra tesouros escondidos e
-                                    revele segredos através da digitação.</h10>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col col-md">
-                    <!-- Card 03 -->
-                    <div class="card" style="width: 15rem;">
-                        <img src="img/pixel 9.png" class="card-img-top" alt="Corrida das Palavras">
-                        <div class="card-body">
-                            <h4 class="card-title"><strong>Nome do Jogo</strong></h4>
-                            <p class="card-text">
-                                <h10>Acelere seus dedos e entre na competição! Quanto mais rápido e corretamente você
-                                    digitar, mais perto estará da vitória.</h10>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col col-md">
-                    <!-- Card 04 -->
-                    <div class="card" style="width: 15rem;">
-                        <img src="src/img/oreinodasteclas.png" alt="O Reino das Teclas">
-                        <div class="card-body">
-                            
-                            <h5 class="card-title"><strong>O Reino das Teclas</strong></h5>
-                            <p class="card-text">
-                                <h10>Embarque em uma aventura mágica! Digite palavras, supere obstáculos e desbloqueie
-                                    caminhos para conquistar o reino.</h10>
-                            </p>
-                             <a href="telaJogo.php" class="btn btn-primary">Jogar</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <script>
+            const musica = document.getElementById("musicaFundo");
 
-        </section>
+            document.addEventListener("click", function iniciarMusica() {
+                musica.play();
+                document.removeEventListener("click", iniciarMusica);
+            });
+        </script>
+
+    </main>
 
 </body>
 

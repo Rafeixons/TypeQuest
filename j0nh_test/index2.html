@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Define a codificação de caracteres para suportar acentos e símbolos -->
+  <meta charset="UTF-8">
+  <!-- Garante que o layout se adapte corretamente a telas de celulares e tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título exibido na aba do navegador -->
+  <title>Teste de Digitação - 1 Minuto</title>
+  <!-- Importa a folha de estilos externa -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Contêiner principal que centraliza todo o conteúdo na tela -->
+  <div class="container">
+    
+    <!-- Cabeçalho com o título da página, subtítulo e botões de controle -->
+    <header>
+      <div>
+        <!-- Título dinâmico que muda conforme o tempo selecionado -->
+        <h1 id="title-heading">Teste de Digitação de 1 Minuto</h1>
+        <!-- Instrução rápida abaixo do título -->
+        <p class="subtitle">Comece a digitar para medir seu WPM e precisão</p>
+      </div>
+      <!-- Grupo de botões no canto superior direito -->
+      <div class="header-actions">
+        <!-- Botão para ativar ou silenciar o som das teclas -->
+        <button class="reset-top" id="btn-som" onclick="alternarSom()">Som: Ligado</button>
+        <!-- Botão que reinicia o teste atual -->
+        <button class="reset-top" onclick="reiniciarTeste()">Reiniciar</button>
+      </div>
+    </header>
+
+    <!-- Grade de 4 cartões com as métricas em tempo real -->
+    <div class="stats-grid">
+      <!-- Cartão 1: Cronômetro regressivo -->
+      <div class="stat-card">
+        <div class="stat-label">Tempo restante</div>
+        <div class="stat-value" id="time-left">1:00</div>
+      </div>
+      <!-- Cartão 2: Palavras por minuto (Words Per Minute) -->
+      <div class="stat-card">
+        <div class="stat-label">WPM</div>
+        <div class="stat-value" id="wpm">0</div>
+      </div>
+      <!-- Cartão 3: Porcentagem de acertos -->
+      <div class="stat-card">
+        <div class="stat-label">Precisão</div>
+        <div class="stat-value" id="accuracy">100%</div>
+      </div>
+      <!-- Cartão 4: Quantidade total de teclas erradas -->
+      <div class="stat-card">
+        <div class="stat-label">Erros</div>
+        <div class="stat-value" id="errors">0</div>
+      </div>
+    </div>
+
+    <!-- Cartão branco principal onde o texto é exibido e digitado -->
+    <div class="typing-card" onclick="focarInput()">
+      <!-- Aviso sobre a regra do teste (sem pontuação e sem backspace) -->
+      <p class="instruction">Digite exatamente como mostrado abaixo cada erro conta pressione a tecla correta para continuar</p>
+      
+      <!-- Área onde o JavaScript insere as palavras e letras dinamicamente -->
+      <div class="text-display" id="text-display"></div>
+      
+      <!-- Mensagem oculta que aparece apenas quando o tempo chega a zero -->
+      <div class="finished-banner" id="finished-banner">
+        Tempo esgotado clique em Reiniciar para tentar novamente
+      </div>
+
+      <!-- Campo de texto invisível usado para manter o foco de digitação -->
+      <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <!-- Rodapé com ações secundárias abaixo do cartão de texto -->
+    <div class="footer-actions">
+      <!-- Alterna entre 1 minuto, 30 segundos e 2 minutos -->
+      <button class="link-btn" onclick="alternarLimiteTempo()">Alterar tempo</button>
+      <!-- Sorteia um novo parágrafo e reinicia os contadores -->
+      <button class="link-btn" onclick="reiniciarTeste()">Novo texto</button>
+    </div>
+
+  </div>
+
+  <!-- Importa o arquivo JavaScript com toda a lógica do teste -->
+  <script src="script.js"></script>
+</body>
+</html>

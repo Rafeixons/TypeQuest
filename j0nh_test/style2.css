@@ -1,0 +1,239 @@
+/*TUDO IA FIZ NADA AQUI DEPOIS VAMOS VER ESSE TREM AE */
+
+
+/* Reset global: remove margens/espaçamentos padrão e facilita o cálculo de tamanhos */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilo do corpo da página: fonte limpa, fundo degradê azul suave e centralização total */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(135deg, #f3f7fb 0%, #e1effa 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b;
+  padding: 20px;
+}
+
+/* Limita a largura máxima do conteúdo para manter boa leitura */
+.container {
+  width: 100%;
+  max-width: 820px;
+}
+
+/* Cabeçalho: alinha o bloco de título à esquerda e os botões à direita */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+/* Agrupa os botões do topo lado a lado */
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Título principal */
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+/* Subtítulo em cinza suave */
+.subtitle {
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Botões do topo (Som e Reiniciar) */
+.reset-top {
+  background: none;
+  border: none;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+/* Efeito ao passar o mouse sobre os botões do topo */
+.reset-top:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Grade de 4 colunas iguais para os cartões de estatísticas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+/* Cartão individual de estatística (Tempo, WPM, Precisão, Erros) */
+.stat-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+/* Rótulo pequeno acima do número */
+.stat-label {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+/* Valor numérico grande em destaque */
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Caixa branca principal onde fica o texto */
+.typing-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px 32px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  cursor: text;
+  position: relative;
+}
+
+/* Texto de instrução no topo da caixa branca */
+.instruction {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+/* Área do texto a ser digitado: fonte monoespaçada para alinhamento uniforme das letras */
+.text-display {
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 21px;
+  line-height: 1.85;
+  letter-spacing: 0.5px;
+  user-select: none; /* Impede que o usuário selecione o texto com o mouse */
+  word-break: break-word;
+}
+
+/* Contêiner de cada palavra individual */
+.word {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+}
+
+/* Destaque azul claro na palavra que está sendo digitada no momento */
+.word.active-word {
+  background-color: #e0f2fe;
+}
+
+/* Estilo padrão de cada caractere ainda não digitado */
+.char {
+  color: #475569;
+  position: relative;
+}
+
+/* Caractere já digitado corretamente (fica em cinza claro) */
+.char.correct {
+  color: #cbd5e1;
+}
+
+/* Caractere atual aguardando digitação (sublinhado azul) */
+.char.current {
+  color: #0369a1;
+  border-bottom: 2px solid #0284c7;
+}
+
+/* Caractere atual quando o usuário pressiona uma tecla errada */
+.char.error {
+  color: #dc2626;
+  background-color: #fee2e2;
+  border-radius: 3px;
+}
+
+/* Espaço entre palavras */
+.space {
+  display: inline-block;
+  width: 10px;
+}
+
+/* Cursor sublinhado quando o próximo caractere esperado é um espaço */
+.space.current {
+  border-bottom: 2px solid #0284c7;
+}
+
+/* Destaque vermelho se o usuário errar na hora de apertar espaço */
+.space.error {
+  background-color: #fee2e2;
+  border-radius: 3px;
+}
+
+/* Esconde o input auxiliar da tela mantendo-o funcional */
+#hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Área dos botões inferiores (Alterar tempo e Novo texto) */
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+/* Estilo de link sublinhado para os botões do rodapé */
+.link-btn {
+  background: none;
+  border: none;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* Muda a cor do link ao passar o mouse */
+.link-btn:hover {
+  color: #0284c7;
+}
+
+/* Faixa exibida dentro do cartão ao finalizar o tempo */
+.finished-banner {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0284c7;
+  display: none; /* Oculto por padrão até o tempo acabar */
+}
+
+/* Responsividade para telas pequenas (celulares) */
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr); /* Muda de 4 colunas para 2x2 */
+  }
+  .text-display {
+    font-size: 18px; /* Reduz levemente o tamanho da fonte */
+  }
+}

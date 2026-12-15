@@ -37,7 +37,7 @@ body {
     position: fixed;
     inset: -18px;
     z-index: -1;
-    background-image: url("src/img/backgroundLogin.png");
+    background-image: url("../src/img/backgroundLogin.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

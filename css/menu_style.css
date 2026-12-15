@@ -1,4 +1,7 @@
 
+body {
+    background: red !important;
+}
 /* FONTES */
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
@@ -34,7 +37,35 @@ main {
     inset: -18px;
     z-index: -1;
 
-    background-image: url("src/img/fundo_menu.png");
+    background-image: url("../src/img/fundo_menu.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(14px);
+    transform: scale(1.04);
+}
+
+.fundo_opcoes {
+    position: fixed;
+    inset: -18px;
+    z-index: -1;
+
+    background-image: url("../src/img/fundo_opcoes.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(14px);
+    transform: scale(1.04);
+}
+
+.fundo_perfil {
+    position: fixed;
+    inset: -18px;
+    z-index: -1;
+
+    background-image: url("../src/img/fundo_perfil.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -64,7 +95,7 @@ main {
     position: absolute;
     inset: 0;
 
-    background-image: url("src/img/menu_flutuante.png");
+    background-image: url("../src/img/menu_flutuante.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;

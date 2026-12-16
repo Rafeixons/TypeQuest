@@ -37,7 +37,7 @@ main {
     inset: -18px;
     z-index: -1;
 
-    background-image: url("../src/img/fundo_menu.png");
+    background-image: url("../src/img/fundo_opcoes.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
